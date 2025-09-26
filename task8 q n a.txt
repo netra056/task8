@@ -1,0 +1,90 @@
+1. What is an index in SQL?
+An index is a database object that improves the speed of data retrieval by providing quick access to rows in a table, similar to an index in a book.
+
+2. What types of indexes exist?
+
+Clustered Index → Reorders the table’s data rows physically according to the index key (1 per table).
+
+Non-Clustered Index → Stores pointers to the actual table rows (many allowed).
+
+Unique Index → Ensures all values are unique.
+
+Full-Text Index → For text searching.
+
+Bitmap Index (in some DBs like Oracle).
+
+Spatial Index (for geospatial data).
+
+Composite Index → Index on multiple columns.
+
+3. How does indexing improve performance?
+
+Reduces the number of rows scanned.
+
+Enables faster lookups, filtering (WHERE), sorting (ORDER BY), and joins.
+
+Uses tree-like (B-Tree) or hash structures for efficient searches.
+
+4. When should you not use indexes?
+
+On small tables (overhead > benefit).
+
+On columns with high update/insert/delete frequency.
+
+On columns with low selectivity (e.g., gender with only "M/F").
+
+When not used in queries.
+
+5. How do you analyze slow queries?
+
+Use EXPLAIN / EXPLAIN ANALYZE (Postgres/MySQL) to see execution plan.
+
+Check for missing indexes.
+
+Monitor query execution time and I/O stats.
+
+Look for expensive joins, full table scans, sorting.
+
+Profile using tools (SHOW PROFILES in MySQL, pg_stat_statements in Postgres).
+
+6. What is a composite index?
+An index created on two or more columns. Example:
+
+CREATE INDEX idx_name_age ON users (name, age);
+
+
+Useful when queries filter/sort on multiple columns.
+
+7. Can indexes slow down inserts?
+Yes. Every INSERT, UPDATE, or DELETE must also update the indexes, which adds overhead.
+
+8. Difference between clustered and non-clustered indexes?
+
+Clustered Index:
+
+Data rows are physically stored in sorted order.
+
+One per table.
+
+Faster for range queries.
+
+Non-Clustered Index:
+
+Stores index separately, with pointers to actual rows.
+
+Many per table.
+
+Slightly slower lookups due to extra lookup step.
+
+9. What is the use of EXPLAIN?
+EXPLAIN shows how the SQL engine executes a query—indexes used, join strategies, row estimates. It helps in optimizing queries.
+
+10. How do you measure query speed?
+
+Use EXPLAIN ANALYZE (Postgres) or SET STATISTICS TIME ON (SQL Server).
+
+SHOW PROFILES in MySQL (deprecated, but alternatives exist).
+
+Measure execution time in application logs.
+
+Use database performance monitoring tools.
